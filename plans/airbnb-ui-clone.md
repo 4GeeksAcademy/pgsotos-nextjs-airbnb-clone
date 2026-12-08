@@ -63,7 +63,7 @@ Commit: 9f4dbde feat: implement Home page with search, categories and listing gr
 
 ## Stage 4 — Catalog page (/catalog)
 Output: `app/catalog/page.tsx` and its components
-Commit: pending
+Commit: cec5bfe feat: implement Catalog page with price sort and map placeholder
 
 ### To do
 
@@ -80,17 +80,17 @@ Output: `app/rooms/[id]/page.tsx` and its components
 Commit: pending
 
 ### To do
-- [ ] T5.1 Load room by URL `id` with `useEffect` and `setTimeout` — loading state then data
-- [ ] T5.2 Photo gallery with previous/next — `useState` index over a placeholder array
-- [ ] T5.3 Listing header — title, stars, review count and location
-- [ ] T5.4 Host info row — avatar placeholder, host name, years hosting
-- [ ] T5.5 Amenities grid — icon + label pairs
-- [ ] T5.6 Booking card with guest counter and CTA — `useState` within min/max range
-- [ ] T5.7 Lint, build and viewport check — all exit 0 and layout verified
 
 ### Doing
 
 ### Done
+- [x] T5.1 Load room by URL `id` with `useEffect` and `setTimeout` — `hooks/useRoom.ts` (1000 ms, timer cleanup, loading derived from id); `role=status` visible after navigating to `/rooms/3`; `/rooms/999` shows "Room not found" at 375/768/1280
+- [x] T5.2 Photo gallery with previous/next — `PhotoGallery.tsx`, `useState` index; counter "1 / 3" to "2 / 3" and back (Playwright, 3 widths); wraps around; aria-labelled buttons
+- [x] T5.3 Listing header — `ListingHeader.tsx`; 375 and 1280 screenshots show title, 4.60 stars, 54 reviews, location
+- [x] T5.4 Host info row — `HostInfo.tsx`; screenshots show avatar placeholder "V", "Hosted by Valeria", "3 years hosting"
+- [x] T5.5 Amenities grid — `AmenitiesGrid.tsx` + `AmenityItem.tsx`; 1280 screenshot shows 5 icon + label pairs, 2 columns at 375
+- [x] T5.6 Booking card with guest counter and CTA — `BookingCard.tsx` + `GuestCounter.tsx`; `/rooms/3` range 1..3: + disabled at 3, − disabled at 1; fixed bottom bar at 375, sticky card from md (5-col grid fix at 768)
+- [x] T5.7 Lint, build and viewport check — `npm run lint` exit 0, `npm run build` exit 0 (`/rooms/[id]` Partial Prerender, ids 1-10 prerendered), `npx tsc --noEmit` exit 0 (after build generated route types); `scrollWidth` equals viewport at 3 widths; no `style={{`, no `<a `, every component file is a `const`, largest file 54 lines
 
 ## Stage 6 — Navigation
 Output: `<Link>` navigation across the 3 routes
