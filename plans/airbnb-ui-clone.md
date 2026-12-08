@@ -1,0 +1,121 @@
+# Airbnb UI clone (Next.js 16)
+
+Source: ai-engineering-syllabus/content/projects/nextjs-airbnb-ui-clone/README.es.md
+Last updated: 2026-12-07
+
+## Stage 0 — context.md
+Output: `context.md` at the repo root
+Commit: pending
+
+### To do
+
+### Doing
+
+### Done
+- [x] T0.1 Describe the three pages — `context.md` `## Pages` has Home, Catalog and Room detail (grep of headings, lines 7/11/15)
+- [x] T0.2 List the main components per view — `context.md` `## Main components per view` has Shared, Home, Catalog and Room detail lists (lines 21-37)
+- [x] T0.3 Write the user paragraph — `context.md` `## User` (line 45) describes the traveller and their goal
+
+## Stage 1 — Project setup
+Output: Next.js 16 + TypeScript + Tailwind + App Router project with `/app`, `/components`, `/types`
+Commit: pending
+
+### To do
+- [ ] T1.1 Review and run `create-next-app` — generated command reviewed, project created without a starter template
+- [ ] T1.2 Verify the dev server — `npm run dev` serves `/` with HTTP 200
+- [ ] T1.3 Create folder structure — `app/`, `components/`, `types/` exist
+- [ ] T1.4 Define base types — `types/` has `Listing` and `Room` interfaces
+- [ ] T1.5 Pass lint and build — `npm run lint` and `npm run build` exit 0
+
+### Doing
+
+### Done
+
+## Stage 2 — Vision to spec
+Output: component specs for Home, Catalog and Room detail in `context.md`
+Commit: pending
+
+### To do
+- [ ] T2.1 Receive 375px screenshots of the 3 Airbnb pages — 3 images provided by the developer
+- [ ] T2.2 Generate Home spec — component name, props and layout relation documented
+- [ ] T2.3 Generate Catalog spec — component name, props and layout relation documented
+- [ ] T2.4 Generate Room detail spec — component name, props and layout relation documented
+
+### Doing
+
+### Done
+
+## Stage 3 — Home page (/)
+Output: `app/page.tsx` and its components
+Commit: pending
+
+### To do
+- [ ] T3.1 Navbar with logo, search field and user menu icons — visible at 375px
+- [ ] T3.2 Search filters cards live with `useState` — typing narrows the visible cards
+- [ ] T3.3 Category filter row with active state — `useState` highlights the active category
+- [ ] T3.4 Responsive listing card grid — 1 column at 375px, several columns from 768px
+- [ ] T3.5 Simulated loading with `useEffect` and `setTimeout` — loader visible, then cards
+- [ ] T3.6 Lint, build and viewport check at 375/768/1280 — all exit 0 and layout verified
+
+### Doing
+
+### Done
+
+## Stage 4 — Catalog page (/catalog)
+Output: `app/catalog/page.tsx` and its components
+Commit: pending
+
+### To do
+- [ ] T4.1 Results header with count and price sort — `useState` reorders cards ascending/descending
+- [ ] T4.2 Reuse the listing card from Home — same component file imported by both pages
+- [ ] T4.3 Map placeholder — right of the list on desktop, below on mobile, text "Mapa"
+- [ ] T4.4 Lint, build and viewport check — all exit 0 and layout verified
+
+### Doing
+
+### Done
+
+## Stage 5 — Room detail (/rooms/[id])
+Output: `app/rooms/[id]/page.tsx` and its components
+Commit: pending
+
+### To do
+- [ ] T5.1 Load room by URL `id` with `useEffect` and `setTimeout` — loading state then data
+- [ ] T5.2 Photo gallery with previous/next — `useState` index over a placeholder array
+- [ ] T5.3 Listing header — title, stars, review count and location
+- [ ] T5.4 Host info row — avatar placeholder, host name, years hosting
+- [ ] T5.5 Amenities grid — icon + label pairs
+- [ ] T5.6 Booking card with guest counter and CTA — `useState` within min/max range
+- [ ] T5.7 Lint, build and viewport check — all exit 0 and layout verified
+
+### Doing
+
+### Done
+
+## Stage 6 — Navigation
+Output: `<Link>` navigation across the 3 routes
+Commit: pending
+
+### To do
+- [ ] T6.1 Card click goes to the detail page from Home and Catalog — navigation without full reload
+- [ ] T6.2 Back button or breadcrumb to Catalog on the detail page — returns to `/catalog`
+- [ ] T6.3 No plain internal anchors — `grep -rn "<a " app components` has no internal hrefs
+
+### Doing
+
+### Done
+
+## Stage 7 — Code quality and delivery
+Output: reviewed repo, public, with `context.md` at the root
+Commit: pending
+
+### To do
+- [ ] T7.1 Components are small and functional — each in its own file, at most ~80 lines, all `const`, no classes
+- [ ] T7.2 No inline styles — `grep -rn "style={{" app components` returns nothing
+- [ ] T7.3 Run `code-reviewer` on the diff — no critical or high findings left
+- [ ] T7.4 Push branch, open PR to `develop` — developer confirms the push
+- [ ] T7.5 Verify delivery — repo is public and `context.md` is at the root
+
+### Doing
+
+### Done
