@@ -47,7 +47,7 @@ Commit: b5cbcea docs: add component specs derived from Airbnb screenshots
 
 ## Stage 3 — Home page (/)
 Output: `app/page.tsx` and its components
-Commit: pending
+Commit: 9f4dbde feat: implement Home page with search, categories and listing grid
 
 ### To do
 
@@ -66,14 +66,14 @@ Output: `app/catalog/page.tsx` and its components
 Commit: pending
 
 ### To do
-- [ ] T4.1 Results header with count and price sort — `useState` reorders cards ascending/descending
-- [ ] T4.2 Reuse the listing card from Home — same component file imported by both pages
-- [ ] T4.3 Map placeholder — right of the list on desktop, below on mobile, text "Mapa"
-- [ ] T4.4 Lint, build and viewport check — all exit 0 and layout verified
 
 ### Doing
 
 ### Done
+- [x] T4.1 Results header with count and price sort — `ResultsHeader.tsx` + `SortControl.tsx` (labelled `<select>`); `CatalogView` copies via `.filter()` before `.sort()`; DOM check at 375/768/1280: 10 results, first/last price 85/610 ascending and 610/85 descending
+- [x] T4.2 Reuse the listing card from Home — `grep "import ListingCard" components` finds only `ListingGrid.tsx` (Home) and `ListingList.tsx` (Catalog), both from `@/components/ListingCard`
+- [x] T4.3 Map placeholder — `MapPlaceholder.tsx` reads "Mapa"; 768: right of the list (x=469), 1280: x=776, 375: below the last card (y=3889 vs 3857); 375 full-page screenshot reviewed
+- [x] T4.4 Lint, build and viewport check — `npm run lint` exit 0, `npx tsc --noEmit` exit 0, `npm run build` exit 0 (routes `/`, `/catalog`); `scrollWidth` equals viewport at all 3 widths; no `style={{`, no `<a `; largest new file 50 lines
 
 ## Stage 5 — Room detail (/rooms/[id])
 Output: `app/rooms/[id]/page.tsx` and its components
