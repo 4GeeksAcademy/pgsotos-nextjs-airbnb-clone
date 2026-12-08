@@ -5,7 +5,7 @@ Last updated: 2026-12-07
 
 ## Stage 0 — context.md
 Output: `context.md` at the repo root
-Commit: pending
+Commit: 4217078 docs: add context.md and kanban plan for stage 0
 
 ### To do
 
@@ -21,15 +21,15 @@ Output: Next.js 16 + TypeScript + Tailwind + App Router project with `/app`, `/c
 Commit: pending
 
 ### To do
-- [ ] T1.1 Review and run `create-next-app` — generated command reviewed, project created without a starter template
-- [ ] T1.2 Verify the dev server — `npm run dev` serves `/` with HTTP 200
-- [ ] T1.3 Create folder structure — `app/`, `components/`, `types/` exist
-- [ ] T1.4 Define base types — `types/` has `Listing` and `Room` interfaces
-- [ ] T1.5 Pass lint and build — `npm run lint` and `npm run build` exit 0
 
 ### Doing
 
 ### Done
+- [x] T1.1 Review and run `create-next-app` — `create-next-app@16 --ts --tailwind --eslint --app --no-src-dir --use-npm` run in a scratch dir (the tool rejects folders with `context.md`/`plans/`) and copied in; no starter template. package.json: next 16.5.1, react 19.3.1, tailwindcss 4.3.3
+- [x] T1.2 Verify the dev server — `npm run dev -p 3100` returned HTTP 200 on `/` (`GET / 200 in 199ms`), then stopped; port 3100 free afterwards
+- [x] T1.3 Create folder structure — `ls -d app components types` lists all three
+- [x] T1.4 Define base types — `types/listing.ts` (`Listing`) and `types/room.ts` (`Room`, `Host`, `Amenity`); `npx tsc --noEmit` exit 0
+- [x] T1.5 Pass lint and build — `npm run lint` exit 0, `npm run build` exit 0 (routes `/` and `/_not-found`)
 
 ## Stage 2 — Vision to spec
 Output: component specs for Home, Catalog and Room detail in `context.md`
