@@ -1,6 +1,6 @@
 "use client";
 
-import type { SortOrder } from "@/types/sort";
+import { SORT_OPTIONS, isSortOrder, type SortOrder } from "@/types/sort";
 
 interface SortControlProps {
   value: SortOrder;
@@ -15,11 +15,17 @@ const SortControl = ({ value, onChange }: SortControlProps) => (
     <select
       id="sort-price"
       value={value}
-      onChange={(event) => onChange(event.target.value as SortOrder)}
+      onChange={(event) => {
+        const next = event.target.value;
+        if (isSortOrder(next)) onChange(next);
+      }}
       className="h-10 rounded-lg border border-zinc-300 bg-white px-3 text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
     >
-      <option value="asc">Ascending</option>
-      <option value="desc">Descending</option>
+      {SORT_OPTIONS.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
     </select>
   </div>
 );

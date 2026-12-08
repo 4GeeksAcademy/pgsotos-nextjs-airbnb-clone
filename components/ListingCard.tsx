@@ -12,12 +12,11 @@ const ListingCard = ({ listing }: ListingCardProps) => (
     className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-600"
   >
     <div
-      role="img"
-      aria-label={`Photo placeholder for ${listing.title}`}
+      aria-hidden="true"
       className="aspect-4/3 w-full rounded-2xl bg-linear-to-br from-zinc-200 to-zinc-300 transition-opacity group-hover:opacity-90"
     />
     <div className="mt-3 flex items-start justify-between gap-2">
-      <h3 className="font-semibold">{listing.title}</h3>
+      <h2 className="font-semibold">{listing.title}</h2>
       <StarRating rating={listing.rating} />
     </div>
     <p className="text-sm text-zinc-500">{listing.location}</p>

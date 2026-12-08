@@ -5,6 +5,7 @@ interface LoadingIndicatorProps {
 const LoadingIndicator = ({ label = "Loading places..." }: LoadingIndicatorProps) => (
   <div
     role="status"
+    aria-live="polite"
     className="flex flex-col items-center gap-3 py-16 text-zinc-500"
   >
     <span

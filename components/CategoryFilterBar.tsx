@@ -8,7 +8,7 @@ interface CategoryFilterBarProps {
 }
 
 const CategoryFilterBar = ({ categories, active, onSelect }: CategoryFilterBarProps) => (
-  <nav aria-label="Categories" className="mx-auto w-full max-w-7xl">
+  <div role="group" aria-label="Categories" className="mx-auto w-full max-w-7xl">
     <ul className="flex gap-3 overflow-x-auto px-4 py-4 [scrollbar-width:none] md:px-6">
       {categories.map((category) => (
         <li key={category.id} className="shrink-0">
@@ -20,7 +20,7 @@ const CategoryFilterBar = ({ categories, active, onSelect }: CategoryFilterBarPr
         </li>
       ))}
     </ul>
-  </nav>
+  </div>
 );
 
 export default CategoryFilterBar;

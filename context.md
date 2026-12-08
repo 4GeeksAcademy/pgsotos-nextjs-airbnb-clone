@@ -89,3 +89,19 @@ Layout, top to bottom: full-bleed photo with back, share and heart buttons and a
 | `BookingCard` | `pricePerNight: number`, `minGuests: number`, `maxGuests: number` | Fixed bottom bar on mobile; sticky card at the right from 768px |
 | `GuestCounter` | `value`, `min`, `max`, `onChange` | Inside the booking card; minus and plus buttons, disabled at the limits |
 | `LoadingIndicator` | none | Shown until the simulated fetch ends |
+
+## Implemented as (deviations from the specs above)
+
+The tables above are the specs derived from the screenshots. The code differs in these places, on purpose:
+
+- **Where effects live:** the simulated loading uses `useEffect` + `setTimeout` inside `hooks/useListings.ts` (called by `HomeView` and `CatalogView`) and `hooks/useRoom.ts` (called by `RoomView`). The pages stay server components that render these client views.
+- **Navbar:** besides the logo, search field and user menu, it has a "Catalog" link so `/catalog` is reachable from Home. The search field also filters the Catalog results.
+- **`BottomTabBar`:** not implemented (optional, not in the checklist).
+- **`BackLink`:** sits above the gallery, not over its top-left corner.
+- **`PhotoGallery`:** takes an extra `title` prop. Photos are labelled gradient placeholders, not images.
+- **`LoadingIndicator`:** takes an optional `label` in every view.
+- **`ListingGrid` / `ListingList`:** both render the shared `ListingCollection` with their own grid classes.
+- **Catalog map position:** below the cards on mobile (as the brief asks), not above them as on Airbnb.
+- **Inert controls:** the user menu buttons, the language button and "Check availability" have no action, because the assignment does not define one.
+- **Unknown room id:** `/rooms/999` renders a "Room not found" view with a link back to the Catalog (HTTP 200), instead of a server `notFound()`.
+- **Language:** the UI is in English except the "Mapa" placeholder text the brief asks for (marked `lang="es"`).

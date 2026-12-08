@@ -19,7 +19,13 @@ const Navbar = ({ query, onQueryChange }: NavbarProps) => (
       <div className="order-3 w-full md:order-2 md:mx-auto md:max-w-md md:flex-1">
         <SearchField query={query} onQueryChange={onQueryChange} />
       </div>
-      <div className="order-2 ml-auto md:order-3 md:ml-0">
+      <div className="order-2 ml-auto flex items-center gap-2 md:order-3 md:ml-0">
+        <Link
+          href="/catalog"
+          className="inline-flex h-10 items-center rounded-full px-3 text-sm font-medium hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+        >
+          Catalog
+        </Link>
         <UserMenu />
       </div>
     </div>
