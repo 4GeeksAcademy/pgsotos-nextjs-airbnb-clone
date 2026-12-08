@@ -33,7 +33,7 @@ Commit: 52d323b chore: scaffold Next.js 16 project with TypeScript and Tailwind
 
 ## Stage 2 — Vision to spec
 Output: component specs for Home, Catalog and Room detail in `context.md`
-Commit: pending
+Commit: b5cbcea docs: add component specs derived from Airbnb screenshots
 
 ### To do
 
@@ -50,16 +50,16 @@ Output: `app/page.tsx` and its components
 Commit: pending
 
 ### To do
-- [ ] T3.1 Navbar with logo, search field and user menu icons — visible at 375px
-- [ ] T3.2 Search filters cards live with `useState` — typing narrows the visible cards
-- [ ] T3.3 Category filter row with active state — `useState` highlights the active category
-- [ ] T3.4 Responsive listing card grid — 1 column at 375px, several columns from 768px
-- [ ] T3.5 Simulated loading with `useEffect` and `setTimeout` — loader visible, then cards
-- [ ] T3.6 Lint, build and viewport check at 375/768/1280 — all exit 0 and layout verified
 
 ### Doing
 
 ### Done
+- [x] T3.1 Navbar with logo, search field and user menu icons — `components/Navbar.tsx`, `SearchField.tsx`, `UserMenu.tsx`; visible in the 375px screenshot (logo, search pill, menu icons)
+- [x] T3.2 Search filters cards live with `useState` — `HomeView.tsx` holds `query`; subagent check: search "cabin" leaves 2 of 10 cards at 375/768/1280
+- [x] T3.3 Category filter row with active state — `CategoryFilterBar.tsx` + `CategoryButton.tsx` (`aria-pressed`); Beach selected gives `aria-pressed=true` and 3 cards at all 3 widths
+- [x] T3.4 Responsive listing card grid — `ListingGrid.tsx`: 1 col at 375, 2 at 768, 4 at 1280 (1280 screenshot reviewed); `ListingCard.tsx` shows photo placeholder, title, price, stars
+- [x] T3.5 Simulated loading with `useEffect` and `setTimeout` — `hooks/useListings.ts` (1000 ms, cleanup); `role=status` indicator visible at load, then 10 cards (Playwright on localhost:3100)
+- [x] T3.6 Lint, build and viewport check at 375/768/1280 — `npm run lint` exit 0, `npx tsc --noEmit` exit 0, `npm run build` exit 0; `scrollWidth` 375/768/1280 equals the viewport (no horizontal overflow); no `style={{`, no `<a `, largest file 38 lines
 
 ## Stage 4 — Catalog page (/catalog)
 Output: `app/catalog/page.tsx` and its components
