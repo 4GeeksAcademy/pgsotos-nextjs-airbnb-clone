@@ -18,7 +18,7 @@ Commit: 4217078 docs: add context.md and kanban plan for stage 0
 
 ## Stage 1 — Project setup
 Output: Next.js 16 + TypeScript + Tailwind + App Router project with `/app`, `/components`, `/types`
-Commit: pending
+Commit: 52d323b chore: scaffold Next.js 16 project with TypeScript and Tailwind
 
 ### To do
 
@@ -36,14 +36,14 @@ Output: component specs for Home, Catalog and Room detail in `context.md`
 Commit: pending
 
 ### To do
-- [ ] T2.1 Receive 375px screenshots of the 3 Airbnb pages — 3 images provided by the developer
-- [ ] T2.2 Generate Home spec — component name, props and layout relation documented
-- [ ] T2.3 Generate Catalog spec — component name, props and layout relation documented
-- [ ] T2.4 Generate Room detail spec — component name, props and layout relation documented
 
 ### Doing
 
 ### Done
+- [x] T2.1 Receive 375px screenshots of the 3 Airbnb pages — captured by the agent with headless Chromium (Playwright, iPhone 13 emulation, 375x812 @2x) after the developer chose option 2; 8 PNGs reviewed (home 2, catalog 2, room 4), modals dismissed. Not committed (third-party photos)
+- [x] T2.2 Generate Home spec — `context.md` "Home (`/`) — observed at 375px": 8 components with props and layout relation
+- [x] T2.3 Generate Catalog spec — `context.md` "Catalog (`/catalog`) — observed at 375px": 5 components with props and layout relation
+- [x] T2.4 Generate Room detail spec — `context.md` "Room detail (`/rooms/[id]`) — observed at 375px": 9 components with props and layout relation
 
 ## Stage 3 — Home page (/)
 Output: `app/page.tsx` and its components

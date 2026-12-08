@@ -48,4 +48,44 @@ A traveller, usually on a phone, planning a holiday stay. They want to browse pl
 
 ## Component specs from screenshots
 
-Added in stage 2, after each 375px screenshot is analysed.
+Method: three screenshots of airbnb.com at a 375px viewport (iPhone 13 emulation, headless Chromium, 2026-12-07) were given to a vision-capable AI agent. Prompt used for each: "Identify every component in this screenshot: its name, its props and its layout relation inside the page." The output was reviewed and trimmed to the brief (one responsibility per component, Tailwind only, no component library). The screenshots are not committed because they contain third-party photos.
+
+### Home (`/`) — observed at 375px
+Layout, top to bottom: search bar, horizontally scrolling category pills, section titles each followed by a horizontally scrolling row of cards, fixed bottom tab bar (Explore, Wishlists, Log in).
+
+| Component | Props | Layout relation |
+|---|---|---|
+| `Navbar` | `query: string`, `onQueryChange: (q: string) => void` | Top of page; full-width pill with magnifier icon and placeholder "Start your search" |
+| `CategoryFilterBar` | `categories: Category[]`, `active: string`, `onSelect: (id: string) => void` | Below navbar; horizontal scroll, no wrap |
+| `CategoryButton` | `category: Category`, `isActive: boolean`, `onSelect` | Pill with icon left of label; active state has a stronger border and shadow |
+| `ListingGrid` | `listings: Listing[]` | Below filters; 1 column at 375px, more from 768px (Airbnb itself uses horizontal rows) |
+| `ListingCard` | `listing: Listing` | Image on top (rounded, 4:3), then title, price and star rating stacked; heart button over the image |
+| `StarRating` | `rating: number` | Inline, star glyph followed by the number |
+| `LoadingIndicator` | `label?: string` | Replaces the grid while loading |
+| `BottomTabBar` | none (links) | Fixed to the bottom on mobile; optional, not in the checklist |
+
+### Catalog (`/catalog`) — observed at 375px
+Layout, top to bottom: back arrow with a summary pill ("Homes in Cancun") and a filters icon, filter chips, map, then a results sheet with a price notice and large cards (image carousel dots, heart, details). On mobile the map comes first; the brief asks for it below the cards, which wins.
+
+| Component | Props | Layout relation |
+|---|---|---|
+| `ResultsHeader` | `count: number`, `sort: SortOrder`, `onSortChange: (o: SortOrder) => void` | Top of the list area; count on the left, sort control on the right |
+| `SortControl` | `value: "asc" \| "desc"`, `onChange` | Inside the header; price ascending/descending |
+| `ListingList` | `listings: Listing[]` | Single column of the same `ListingCard` used on Home |
+| `ListingCard` | `listing: Listing` | Reused as is |
+| `MapPlaceholder` | none | Grey box with the text "Mapa"; right of the list from 768px, below it on mobile |
+
+### Room detail (`/rooms/[id]`) — observed at 375px
+Layout, top to bottom: full-bleed photo with back, share and heart buttons and a "1 / 22" counter; title; type and capacity line; rating / award / review count row; location note; host row ("Hosted by ... 11 years hosting"); description; amenities ("What this place offers"); fixed bottom bar with price and a "Check availability" button.
+
+| Component | Props | Layout relation |
+|---|---|---|
+| `BackLink` | `href: string`, `label: string` | Over the top-left of the gallery; goes to `/catalog` |
+| `PhotoGallery` | `photos: string[]` | Full width at the top; index state, Previous / Next buttons, "n / total" counter |
+| `ListingHeader` | `title`, `location`, `rating`, `reviewCount` | Below the gallery; centred title, rating and reviews on one row |
+| `HostInfo` | `host: Host` | Row with avatar placeholder left, name and years hosting right |
+| `AmenitiesGrid` | `amenities: Amenity[]` | Section with a title; 2 columns at 375px |
+| `AmenityItem` | `amenity: Amenity` | Icon left of label |
+| `BookingCard` | `pricePerNight: number`, `minGuests: number`, `maxGuests: number` | Fixed bottom bar on mobile; sticky card at the right from 768px |
+| `GuestCounter` | `value`, `min`, `max`, `onChange` | Inside the booking card; minus and plus buttons, disabled at the limits |
+| `LoadingIndicator` | none | Shown until the simulated fetch ends |
