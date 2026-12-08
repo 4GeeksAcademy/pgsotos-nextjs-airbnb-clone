@@ -110,12 +110,12 @@ Output: reviewed repo, public, with `context.md` at the root
 Commit: pending
 
 ### To do
-- [ ] T7.4 Push branch, open PR to `develop` — developer confirms the push
-- [ ] T7.5 Verify delivery — repo is public and `context.md` is at the root
 
 ### Doing
 
 ### Done
+- [x] T7.4 Push branch, open PR to `develop` — developer confirmed both pushes; `git log origin/feature/airbnb-ui-clone..HEAD` is empty; PR #1 https://github.com/4GeeksAcademy/pgsotos-nextjs-airbnb-clone/pull/1 OPEN, `feature/airbnb-ui-clone` to `develop`, 8 commits
+- [x] T7.5 Verify delivery — `gh repo view` reports PUBLIC, `https://github.com/4GeeksAcademy/pgsotos-nextjs-airbnb-clone` returns HTTP 200, `context.md` is in the root tree of the branch
 - [x] T7.3 Run `code-reviewer` on the diff — 0 critical, 2 high (H1 `as SortOrder` cast, H2 no link to `/catalog`), 5 medium, 6 low reported; H1, H2, M1, M2, M3, M4, M5 and L1, L2, L4, L5 fixed; re-checked by the lead: `npm run lint`, `npx tsc --noEmit`, `npm run build` exit 0, `grep ' as '` finds no casts, one `h1` per view, Catalog link visible at 375px. Left as documented limitations: L3 inert buttons, L6 unknown id returns HTTP 200. No second review pass
 - [x] T7.1 Components are small and functional — 26 files in `components/`, largest 54 lines (`PhotoGallery.tsx`), every file defines a `const` component, no `extends Component` in `app` or `components`
 - [x] T7.2 No inline styles — `grep -rn "style={{" app components hooks` returns nothing; no UI library in `package.json`
