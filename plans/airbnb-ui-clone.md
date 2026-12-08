@@ -77,7 +77,7 @@ Commit: cec5bfe feat: implement Catalog page with price sort and map placeholder
 
 ## Stage 5 — Room detail (/rooms/[id])
 Output: `app/rooms/[id]/page.tsx` and its components
-Commit: pending
+Commit: 3cda773 feat: implement Room detail page with gallery, host, amenities and booking card
 
 ### To do
 
@@ -97,13 +97,13 @@ Output: `<Link>` navigation across the 3 routes
 Commit: pending
 
 ### To do
-- [ ] T6.1 Card click goes to the detail page from Home and Catalog — navigation without full reload
-- [ ] T6.2 Back button or breadcrumb to Catalog on the detail page — returns to `/catalog`
-- [ ] T6.3 No plain internal anchors — `grep -rn "<a " app components` has no internal hrefs
 
 ### Doing
 
 ### Done
+- [x] T6.1 Card click goes to the detail page from Home and Catalog — Playwright at 375px with a `window` marker: Home card to `/rooms/3` and Catalog card to `/rooms/7`, marker survived both (no full reload)
+- [x] T6.2 Back button or breadcrumb to Catalog on the detail page — `BackLink` ("Back to catalog") to `/catalog` clicked twice, URL `/catalog` each time, marker survived
+- [x] T6.3 No plain internal anchors — `grep -rnE "<a[ >]" app components` returns nothing; `next/link` imported in 4 files
 
 ## Stage 7 — Code quality and delivery
 Output: reviewed repo, public, with `context.md` at the root
