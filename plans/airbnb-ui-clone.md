@@ -107,7 +107,7 @@ Commit: d59498f test: verify client-side navigation between Home, Catalog and Ro
 
 ## Stage 7 — Code quality and delivery
 Output: reviewed repo, public, with `context.md` at the root
-Commit: pending
+Commit: 9afaf84 docs: close stage 7 on the kanban board
 
 ### To do
 
